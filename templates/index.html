@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Player Login | TCG Collector</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>TCG Collector</h1>
+
+      <!-- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby -->
+      <section class="panel" aria-labelledby="login-heading">
+        <h2 id="login-heading">Player Login</h2>
+        <form action="/login" method="post">
+          <div>
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="<%= email %>"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete -->
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+            />
+          </div>
+          <!-- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role -->
+          <div role="alert"><%= error %></div>
+          <div>
+            <button type="submit">Log In</button>
+            <button type="reset">Reset</button>
+            <a href="/register">Sign Up</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
