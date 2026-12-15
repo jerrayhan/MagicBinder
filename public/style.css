@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap");
+
+body {
+  background-color: #161916;
+  color: #f4f2e8;
+  font-family: "Pixelify Sans", monospace;
+  font-size: 1.25rem;
+}
+
+main {
+  max-width: 34rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1,
+nav,
+article {
+  text-align: center;
+}
+
+.panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #8a9680;
+  background-color: #1b2119;
+}
+
+label {
+  display: block;
+}
+
+form > div {
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: #c6df9a;
+}
+
+img {
+  width: 10rem;
+  max-width: 100%;
+}
+
+.rarity-common {
+  border: 3px double #777;
+}
+
+.rarity-uncommon {
+  border-color: silver;
+}
+
+.rarity-rare {
+  border-color: gold;
+}
+
+.rarity-mythic {
+  border-color: #ff7900;
+}
