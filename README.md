@@ -5,4 +5,4 @@
 - YouTube Video Link: TBD
 - APIs: Scryfall API (https://scryfall.com/docs/api)
 - Contact Email:  jrayhan@terpmail.umd.edu
-- Deployed App Link: TBD
+- Deployed App Link: https://magicbinder.onrender.com/ 
