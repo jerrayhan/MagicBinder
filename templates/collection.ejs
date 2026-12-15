@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= searchPage ? "Search Magic Cards" : "Card Binder" %> | TCG Collector</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <h1><%= searchPage ? "Search Magic Cards" : "Card Binder" %></h1>
+        <nav>
+            <% if (searchPage) { %>
+                <a href="/collection/binder">Card Binder</a>
+            <% } else { %>
+                <a href="/collection/search">Search Magic Cards</a>
+            <% } %>
+        </nav>
+
+        <% if (searchPage) { %>
+            <form class="panel" action="/collection/search" method="get">
+                <div>
+                    <label for="card-name">Card name</label>
+                    <input type="search" id="card-name" name="q" value="<%= query %>" maxlength="100" required>
+                </div>
+                <button type="submit">Search Scryfall</button>
+            </form>
+            <% if (error) { %>
+                <p><%= error %></p>
+            <% } else if (query && !cards.length) { %>
+                <p>No Magic cards matched your search.</p>
+            <% } %>
+        <% } else { %>
+            <% if (notice) { %>
+                <p><%= notice %></p>
+            <% } %>
+            <% if (!cards.length) { %>
+                <p>Your binder is empty. Search for a Magic card to start your collection.</p>
+            <% } %>
+        <% } %>
+
+        <% for (const card of cards) { %>
+            <article class="panel rarity-<%= card.rarity %>">
+                <% if (card.imageUrl) { %>
+                    <!--https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading -->
+                    <img src="<%= card.imageUrl %>" alt="<%= card.name %> card" loading="lazy">
+                <% } %>
+                <h2><%= card.name %></h2>
+                <% if (card.type) { %>
+                    <p><%= card.type %></p>
+                <% } %>
+                <p><%= card.setName %> · <%= card.rarity %></p>
+                <% if (card.sourceUrl) { %>
+                    <a href="<%= card.sourceUrl %>">View on Scryfall</a>
+                <% } %>
+                <% if (searchPage) { %>
+                    <form action="/collection/add" method="post">
+                        <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#value -->
+                        <button type="submit" name="cardUUID" value="<%= card.cardUUID %>">Add to Binder</button>
+                    </form>
+                <% } %>
+            </article>
+        <% } %>
+        <form action="/logout" method="post">
+            <button type="submit">Log Out</button>
+        </form>
+    </main>
+</body>
+</html>

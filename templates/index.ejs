@@ -9,9 +9,7 @@
   <body>
     <main>
       <h1>TCG Collector</h1>
-
-      <!-- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby -->
-      <section class="panel" aria-labelledby="login-heading">
+      <section class="panel">
         <h2 id="login-heading">Player Login</h2>
         <form action="/login" method="post">
           <div>
@@ -38,8 +36,7 @@
               required
             />
           </div>
-          <!-- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role -->
-          <div role="alert"><%= error %></div>
+          <div><%= error %></div>
           <div>
             <button type="submit">Log In</button>
             <button type="reset">Reset</button>

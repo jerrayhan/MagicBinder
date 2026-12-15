@@ -10,6 +10,7 @@ const { accountRoutes } = require("./routes/accounts");
 const { User } = require("./models/User");
 const { MONGODB_URI, SESSION_SECRET, PORT = 3000 } = process.env;
 const portNumber = Number(PORT) || 3000;
+const collectionRoutes = require("./routes/collection");
 
 if (!MONGODB_URI || !SESSION_SECRET) {
   console.error("Set MONGODB_URI and SESSION_SECRET in .env.");
@@ -34,6 +35,10 @@ app.use(
 );
 
 app.use(accountRoutes);
+app.use("/collection", collectionRoutes);
+app.use((req, res) => {
+  res.status(404).send("Page not found.");
+});
 
 // https://expressjs.com/en/guide/error-handling/
 app.use((err, req, res, next) => {

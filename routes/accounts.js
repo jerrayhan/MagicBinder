@@ -41,7 +41,7 @@ router.post("/login", async (req, res) => {
   const user = await User.findOne({ email: cleanEmail }).select(
     "+passwordHash",
   );
-    //bcryptExample.js
+  //bcryptExample.js
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
     return res.status(401).render("index", {
       error: "Email or password is incorrect.",
@@ -49,7 +49,7 @@ router.post("/login", async (req, res) => {
     });
   }
   req.session.userId = user.id;
-  res.redirect("/login");
+  res.redirect("/collection/search");
 });
 
 router.get("/register", (req, res) => {
@@ -74,7 +74,7 @@ router.post("/register", async (req, res) => {
       passwordHash,
     });
     req.session.userId = user.id;
-    res.redirect("/login");
+    res.redirect("/collection/search");
   } catch (err) {
     //https://mongoosejs.com/docs/validation.html#the-unique-option-is-not-a-validator
     if (err.code !== 11000) throw err;
